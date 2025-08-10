@@ -1,0 +1,35 @@
+package Day4;
+
+import java.util.Scanner;
+
+public class Gcd {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        int g = s.nextInt(), m = s.nextInt(), t = s.nextInt();
+        s.close();
+
+        int gs = 0, ms = 0;
+        boolean turn = true;
+
+        while (t > 0) {
+            int p = turn ? g : m;
+            int a = p, b = t;
+            
+            while (b != 0) {
+                int temp = b;
+                b = a % b;
+                a = temp;
+            }
+            int gcd = a;
+
+            if (turn) gs += gcd; else ms += gcd;
+            t -= gcd;
+            turn = !turn;
+        }
+
+        if (gs > ms) System.out.println("Winner: Gokul");
+        else if (ms > gs) System.out.println("Winner: Minor");
+        else System.out.println("It's a draw!");
+    }
+}
+
